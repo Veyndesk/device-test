@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speaker Test – Left &amp; Right Sound Check for Speakers &amp; Headphones</title>
+<meta name="description" content="Free online speaker test. Play a tone in the left, right or both speakers to check stereo, balance and wiring on speakers, headphones and earbuds. No download.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://veyndesk.github.io/device-test/speaker-test/">
+<link rel="alternate" hreflang="en" href="https://veyndesk.github.io/device-test/speaker-test/"><link rel="alternate" hreflang="x-default" href="https://veyndesk.github.io/device-test/speaker-test/">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Veyndesk">
+<meta property="og:title" content="Speaker Test – Left &amp; Right Sound Check for Speakers &amp; Headphones"><meta property="og:description" content="Free online speaker test. Play a tone in the left, right or both speakers to check stereo, balance and wiring on speakers, headphones and earbuds. No download.">
+<meta property="og:url" content="https://veyndesk.github.io/device-test/speaker-test/"><meta property="og:image" content="https://veyndesk.github.io/device-test/og-image.png"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="manifest" href="../site.webmanifest"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../vendor/fonts/noto-sans-sinhala-sinhala-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/tools.css">
+<style>
+@font-face{font-family:"Noto Sans Sinhala";font-weight:400;font-display:swap;src:url(../vendor/fonts/noto-sans-sinhala-sinhala-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Sinhala";font-weight:700;font-display:swap;src:url(../vendor/fonts/noto-sans-sinhala-sinhala-700-normal.woff2) format("woff2")}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Sinhala","Iskoola Pota",sans-serif}
+.si{font-family:"Noto Sans Sinhala","Iskoola Pota","Nirmala UI",sans-serif}
+textarea{font:inherit;font-size:18px;line-height:1.7;width:100%;min-height:150px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);color:var(--text);resize:vertical}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.out{font-size:clamp(20px,4.6vw,26px);line-height:1.75;min-height:120px;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:14px;background:var(--surface);border:1px dashed var(--border)}
+.out:empty::before{content:attr(data-empty);color:var(--muted);font-size:16px}
+.answer{border-left:4px solid var(--accent);background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.answer p{margin:0}
+.map-table{width:100%;border-collapse:collapse;font-size:15px}
+.map-table th,.map-table td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left}
+.map-table th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.map-table td.si{font-size:22px}
+.map-table code{font-size:14px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.updated{font-size:13px;color:var(--muted);margin:6px 0 0}
+
+.lines{display:grid;margin:0;min-width:0}
+.lines>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:15px}
+.lines>div:last-child{border-bottom:0}.lines>div>span{min-width:0;color:var(--muted)}
+.lines b{font-family:var(--mono);text-align:right;overflow-wrap:anywhere;font-size:14.5px}
+.verdict{font-size:clamp(22px,5.5vw,30px);font-weight:750;letter-spacing:-.02em;margin:4px 0}
+.err{color:var(--bad);font-size:14.5px;margin:10px 0 0}
+.meter{height:22px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden;position:relative}
+.meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--good),var(--good) 70%,var(--warn) 85%,var(--bad));transition:width .06s linear}
+.meter>u{position:absolute;top:0;bottom:0;width:3px;background:var(--text);left:0;transition:left .3s}
+canvas.wave{width:100%;height:110px;display:block;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
+video.cam{width:100%;max-height:62vh;border-radius:12px;background:#000;display:block;aspect-ratio:16/9;object-fit:contain}
+video.cam.mirror{transform:scaleX(-1)}
+.trouble details{border-top:1px solid var(--border);padding:12px 0}.trouble details:first-of-type{border-top:0;padding-top:0}
+.trouble summary{cursor:pointer;font-weight:600}.trouble ol{margin:8px 0 0;padding-left:22px;color:var(--muted)}.trouble li{margin-bottom:5px}
+.prose p{margin:0 0 10px;color:var(--muted)}.prose p:last-child{margin:0}.prose h3{margin:14px 0 6px;font-size:16px}
+.kbwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.kb{display:grid;gap:5px;min-width:760px;user-select:none}
+.kbrow{display:flex;gap:5px}
+.key{flex:1 1 0;min-width:0;height:44px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);display:grid;place-items:center;font-size:12px;font-family:var(--mono);color:var(--muted);transition:background .05s}
+.key.done{background:color-mix(in srgb,var(--good) 22%,var(--surface));color:var(--text);border-color:var(--good)}
+.key.down{background:var(--accent);color:#fff;border-color:var(--accent)}
+.key.gap{visibility:hidden}
+.pad{height:240px;border-radius:14px;border:2px dashed var(--border);background:var(--surface-2);display:grid;place-items:center;text-align:center;color:var(--muted);touch-action:none;user-select:none;padding:12px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.mbtn{flex:1 1 90px;padding:14px 8px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);text-align:center;font-size:14px}
+.mbtn b{display:block;font-size:22px;font-family:var(--mono)}
+.mbtn.done{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--surface))}.mbtn.down{background:var(--accent);color:#fff}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatches button{width:46px;min-height:46px;padding:0;border-radius:12px}
+#full{position:fixed;inset:0;z-index:5000;display:none;cursor:pointer}#full.on{display:block}
+#full span{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;transition:opacity .6s}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:36px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://veyndesk.github.io/device-test/speaker-test/#app", "name": "Speaker test", "alternateName": ["Left right speaker test", "Headphone test", "Sound test online"], "url": "https://veyndesk.github.io/device-test/speaker-test/", "description": "Free online speaker test. Play a tone in the left, right or both speakers to check stereo, balance and wiring on speakers, headphones and earbuds. No download.", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "dateModified": "2026-12-11", "featureList": ["Left, right and both-channel tones", "Adjustable pitch and volume", "Frequency sweep from 20 Hz to 16 kHz"], "publisher": {"@type": "Organization", "name": "Veyndesk", "url": "https://veyndesk.github.io/", "sameAs": ["https://github.com/veyndesk"]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Device Test", "item": "https://veyndesk.github.io/device-test/"}, {"@type": "ListItem", "position": 2, "name": "Speaker test", "item": "https://veyndesk.github.io/device-test/speaker-test/"}]}, {"@type": "HowTo", "name": "How to test your speakers or headphones", "step": [{"@type": "HowToStep", "position": 1, "name": "Turn the volume down", "text": "Start low, especially on headphones."}, {"@type": "HowToStep", "position": 2, "name": "Press Left, then Right", "text": "Each tone should come from one side only."}, {"@type": "HowToStep", "position": 3, "name": "Play the sweep", "text": "Listen for buzzing, rattles or sudden drops in loudness."}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I know which speaker is left and right?", "acceptedAnswer": {"@type": "Answer", "text": "Press Left. The speaker or earbud that plays is your left channel. If it is on your right-hand side, swap the speakers or earbuds."}}, {"@type": "Question", "name": "Why does sound come from only one side?", "acceptedAnswer": {"@type": "Answer", "text": "Check the balance slider in your sound settings, push the plug in fully, and try another cable. On Bluetooth earbuds, re-pair them or check that mono audio is switched off."}}, {"@type": "Question", "name": "Why do I hear both speakers when I press Left?", "acceptedAnswer": {"@type": "Answer", "text": "Mono audio is switched on in your accessibility settings, or the speakers are a single mono unit such as most phone and laptop speakers placed close together."}}, {"@type": "Question", "name": "What does the frequency sweep test?", "acceptedAnswer": {"@type": "Answer", "text": "It plays every pitch from deep bass to high treble. Small speakers go quiet at the low end, and a damaged speaker buzzes or rattles at certain pitches."}}, {"@type": "Question", "name": "No sound at all. What should I check?", "acceptedAnswer": {"@type": "Answer", "text": "The volume and mute key, the output device selected in your sound settings, and the site-mute icon on the browser tab."}}]}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2f6bff"/><path d="M9 16.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Device Test<small>by Veyndesk</small></span></a>
+    <div class="spacer"></div>
+    <a class="btn small-btn" href="../#tools" aria-label="All device tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All</span></a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="../">Device Test</a> › Speaker test</p>
+  <div class="hero"><h1>Speaker test (left / right)</h1><p>Play a test tone in the left or right channel to check that both speakers or earbuds work and are the right way round.</p></div>
+  
+<div class="grid2">
+  <div class="card stack">
+    <div class="btns"><button class="big-btn grow" id="left">◀ Left</button><button class="big-btn grow primary" id="both">Both</button><button class="big-btn grow" id="right">Right ▶</button></div>
+    <div class="row"><button class="grow" id="sweep">Play sweep (20 Hz – 16 kHz)</button><button class="grow" id="stopBtn">Stop</button></div>
+    <label class="field">Tone pitch: <span id="fv">440 Hz</span><input type="range" id="freq" min="60" max="4000" value="440"></label>
+    <label class="field">Volume: <span id="vv">30%</span><input type="range" id="vol" min="0" max="100" value="30"></label>
+    <p class="msg">Start at a low volume, especially with headphones.</p>
+  </div>
+  <div class="stack">
+    <div class="result" aria-live="polite"><div class="k">Now playing</div><div class="verdict" id="verdict">Nothing yet</div><p class="sub" id="vsub">Press Left, Right or Both.</p></div>
+    <div class="card"><div class="card-h"><h2>What should you hear?</h2></div><div class="lines">
+      <div><span>Left</span><b>Sound only from the left side</b></div><div><span>Right</span><b>Sound only from the right side</b></div>
+      <div><span>Both</span><b>Sound centred between the two</b></div><div><span>Sweep</span><b>A tone rising smoothly, no buzzing</b></div></div></div>
+  </div>
+</div>
+  <section class="info" id="tools"><div class="answer"><p><b>Quick answer:</b> To test left and right speakers, press Left and check that sound comes only from the left side, then press Right. If the sides are swapped, the speaker cables or earbuds are reversed. If one side is silent, check the balance setting and the cable. The sweep plays 20 Hz to 16 kHz to reveal rattles or missing bass.</p><p class="updated">Updated December 2026 · Free · No sign-up · Nothing is uploaded</p></div><div><h2>How to test your speakers or headphones</h2></div><div class="steps"><div class="card"><h3><b>1</b>Turn the volume down</h3><p>Start low, especially on headphones.</p></div><div class="card"><h3><b>2</b>Press Left, then Right</h3><p>Each tone should come from one side only.</p></div><div class="card"><h3><b>3</b>Play the sweep</h3><p>Listen for buzzing, rattles or sudden drops in loudness.</p></div></div><div class="card trouble"><h2 style="font-size:18px;margin:0 0 14px">No sound, or only one side? Fix it by device</h2><details><summary>Windows 11 and 10</summary><ol><li>Click the speaker icon in the taskbar and check the volume and the selected output device.</li><li>Open <b>Settings → System → Sound</b>, select the output and open its properties.</li><li>Set <b>Left</b> and <b>Right</b> balance to the same level.</li><li>Turn off <b>Mono audio</b> under Settings → Accessibility → Audio.</li></ol></details><details><summary>Mac (macOS)</summary><ol><li>Open <b>System Settings → Sound → Output</b> and pick the right device.</li><li>Move the <b>Balance</b> slider to the middle.</li><li>Turn off <b>Play stereo audio as mono</b> under Accessibility → Audio.</li></ol></details><details><summary>Android and iPhone</summary><ol><li>Raise the media volume, not the ring volume.</li><li>Check <b>Accessibility → Audio</b> for a balance slider and a Mono audio switch.</li><li>For Bluetooth earbuds, put both back in the case and reconnect.</li></ol></details><details><summary>Browser tab is muted</summary><ol><li>Right-click the tab and choose <b>Unmute site</b>.</li><li>Check that the page is not muted in your system volume mixer.</li></ol></details></div><div class="note si" lang="si"><b>සිංහලෙන්</b>Left සහ Right බොත්තම් ඔබා ඔබේ ස්පීකර් හෝ හෙඩ්ෆෝන් දෙපැත්තම වැඩ කරනවාදැයි බලන්න. මුලින් ශබ්දය අඩු කර තබා ගන්න.</div><div class="card faq"><h2 style="font-size:18px;margin:0 0 14px">Frequently asked questions</h2><details><summary>How do I know which speaker is left and right?</summary><p>Press Left. The speaker or earbud that plays is your left channel. If it is on your right-hand side, swap the speakers or earbuds.</p></details><details><summary>Why does sound come from only one side?</summary><p>Check the balance slider in your sound settings, push the plug in fully, and try another cable. On Bluetooth earbuds, re-pair them or check that mono audio is switched off.</p></details><details><summary>Why do I hear both speakers when I press Left?</summary><p>Mono audio is switched on in your accessibility settings, or the speakers are a single mono unit such as most phone and laptop speakers placed close together.</p></details><details><summary>What does the frequency sweep test?</summary><p>It plays every pitch from deep bass to high treble. Small speakers go quiet at the low end, and a damaged speaker buzzes or rattles at certain pitches.</p></details><details><summary>No sound at all. What should I check?</summary><p>The volume and mute key, the output device selected in your sound settings, and the site-mute icon on the browser tab.</p></details></div><div><h2>More free device tests</h2></div><div class="tools"><a class="tool" href="../mic-test/"><span class="ic si" aria-hidden="true">🎤</span><div><b>Mic test</b><span>Check your microphone, see the level and hear a recording.</span></div></a><a class="tool" href="../webcam-test/"><span class="ic si" aria-hidden="true">📷</span><div><b>Webcam test</b><span>See your camera, its resolution and frame rate.</span></div></a><a class="tool" href="../speaker-test/" aria-current="page"><span class="ic si" aria-hidden="true">🔊</span><div><b>Speaker test</b><span>Left and right speaker or headphone check with test tones.</span></div></a><a class="tool" href="../keyboard-test/"><span class="ic si" aria-hidden="true">⌨️</span><div><b>Keyboard test</b><span>Press every key to find dead, stuck or double-typing keys.</span></div></a><a class="tool" href="../mouse-test/"><span class="ic si" aria-hidden="true">🖱️</span><div><b>Mouse test</b><span>Test buttons, double-click, scroll wheel and polling rate.</span></div></a><a class="tool" href="../screen-test/"><span class="ic si" aria-hidden="true">🖥️</span><div><b>Screen &amp; dead pixel test</b><span>Full-screen colours to find dead or stuck pixels.</span></div></a><a class="tool" href="https://veyndesk.github.io/"><span class="ic si" aria-hidden="true">🖧</span><div><b>Veyndesk remote desktop</b><span>Free, open-source remote desktop for Windows, macOS and Linux.</span></div></a><a class="tool" href="https://veyndesk.github.io/lk-calculators/"><span class="ic si" aria-hidden="true">🧮</span><div><b>Sri Lanka calculators</b><span>NIC, salary and APIT, CEB bill, loan instalments.</span></div></a><a class="tool" href="https://veyndesk.github.io/sinhala/"><span class="ic si" aria-hidden="true">අ</span><div><b>Sinhala tools</b><span>Singlish to Sinhala typing and keyboard.</span></div></a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> <a href="https://veyndesk.github.io/">Veyndesk</a></span>
+    <a href="../">All device tests</a>
+    <a href="https://veyndesk.github.io/">Veyndesk remote desktop</a>
+    <a href="https://veyndesk.github.io/lk-calculators/">Sri Lanka calculators</a>
+    <a href="https://veyndesk.github.io/sinhala/">Sinhala tools</a>
+    <a href="https://veyndesk.github.io/Locationtracker/tools/">Location tools</a>
+    <a href="https://github.com/veyndesk/device-test" rel="noopener">Source on GitHub</a>
+    <span>Tests run on your device. Nothing is recorded or uploaded.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/device.js"></script>
+
+<script>
+
+const { $ } = DT; let ctx, osc, gain, pan, sweeping;
+function ensure() { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); gain = ctx.createGain(); pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null; if (pan) { pan.connect(gain); } gain.connect(ctx.destination); } if (ctx.state === 'suspended') ctx.resume(); gain.gain.value = $('vol').value / 100 * 0.5; }
+function stop() { clearTimeout(sweeping); if (osc) { try { osc.stop(); } catch {} osc.disconnect(); osc = null; } $('verdict').textContent = 'Stopped'; $('vsub').textContent = 'Press Left, Right or Both.'; }
+function play(p, label) { ensure(); if (osc) { try { osc.stop(); } catch {} osc.disconnect(); } clearTimeout(sweeping);
+  osc = ctx.createOscillator(); osc.type = 'sine'; osc.frequency.value = +$('freq').value; osc.connect(pan || gain); if (pan) pan.pan.value = p; osc.start();
+  $('verdict').textContent = label; $('vsub').textContent = p < 0 ? 'You should hear this only on the left.' : p > 0 ? 'You should hear this only on the right.' : 'You should hear this in the middle.' + (pan ? '' : ' (This browser cannot separate left and right.)'); }
+$('left').addEventListener('click', () => play(-1, '◀ Left speaker')); $('right').addEventListener('click', () => play(1, 'Right speaker ▶')); $('both').addEventListener('click', () => play(0, 'Both speakers'));
+$('stopBtn').addEventListener('click', stop);
+$('freq').addEventListener('input', () => { $('fv').textContent = $('freq').value + ' Hz'; if (osc && !sweeping) osc.frequency.value = +$('freq').value; });
+$('vol').addEventListener('input', () => { $('vv').textContent = $('vol').value + '%'; if (gain) gain.gain.value = $('vol').value / 100 * 0.5; });
+$('sweep').addEventListener('click', () => { play(0, 'Sweep 20 Hz → 16 kHz'); const t = ctx.currentTime; osc.frequency.setValueAtTime(20, t); osc.frequency.exponentialRampToValueAtTime(16000, t + 10); $('vsub').textContent = 'Listen for rattles, buzzing or gaps as the tone rises.'; sweeping = setTimeout(() => { sweeping = 0; stop(); }, 10200); });
+
+</script>
+</body>
+</html>
