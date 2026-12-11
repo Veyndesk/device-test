@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Webcam Test – Check Your Camera Online (Resolution &amp; FPS)</title>
+<meta name="description" content="Free online webcam test. See your camera picture, resolution and frame rate, switch cameras and take a snapshot. Works on laptops and phones. Nothing is uploaded.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://veyndesk.github.io/device-test/webcam-test/">
+<link rel="alternate" hreflang="en" href="https://veyndesk.github.io/device-test/webcam-test/"><link rel="alternate" hreflang="x-default" href="https://veyndesk.github.io/device-test/webcam-test/">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Veyndesk">
+<meta property="og:title" content="Webcam Test – Check Your Camera Online (Resolution &amp; FPS)"><meta property="og:description" content="Free online webcam test. See your camera picture, resolution and frame rate, switch cameras and take a snapshot. Works on laptops and phones. Nothing is uploaded.">
+<meta property="og:url" content="https://veyndesk.github.io/device-test/webcam-test/"><meta property="og:image" content="https://veyndesk.github.io/device-test/og-image.png"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="manifest" href="../site.webmanifest"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../vendor/fonts/noto-sans-sinhala-sinhala-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/tools.css">
+<style>
+@font-face{font-family:"Noto Sans Sinhala";font-weight:400;font-display:swap;src:url(../vendor/fonts/noto-sans-sinhala-sinhala-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Sinhala";font-weight:700;font-display:swap;src:url(../vendor/fonts/noto-sans-sinhala-sinhala-700-normal.woff2) format("woff2")}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Sinhala","Iskoola Pota",sans-serif}
+.si{font-family:"Noto Sans Sinhala","Iskoola Pota","Nirmala UI",sans-serif}
+textarea{font:inherit;font-size:18px;line-height:1.7;width:100%;min-height:150px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);color:var(--text);resize:vertical}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.out{font-size:clamp(20px,4.6vw,26px);line-height:1.75;min-height:120px;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:14px;background:var(--surface);border:1px dashed var(--border)}
+.out:empty::before{content:attr(data-empty);color:var(--muted);font-size:16px}
+.answer{border-left:4px solid var(--accent);background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.answer p{margin:0}
+.map-table{width:100%;border-collapse:collapse;font-size:15px}
+.map-table th,.map-table td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left}
+.map-table th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.map-table td.si{font-size:22px}
+.map-table code{font-size:14px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.updated{font-size:13px;color:var(--muted);margin:6px 0 0}
+
+.lines{display:grid;margin:0;min-width:0}
+.lines>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:15px}
+.lines>div:last-child{border-bottom:0}.lines>div>span{min-width:0;color:var(--muted)}
+.lines b{font-family:var(--mono);text-align:right;overflow-wrap:anywhere;font-size:14.5px}
+.verdict{font-size:clamp(22px,5.5vw,30px);font-weight:750;letter-spacing:-.02em;margin:4px 0}
+.err{color:var(--bad);font-size:14.5px;margin:10px 0 0}
+.meter{height:22px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden;position:relative}
+.meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--good),var(--good) 70%,var(--warn) 85%,var(--bad));transition:width .06s linear}
+.meter>u{position:absolute;top:0;bottom:0;width:3px;background:var(--text);left:0;transition:left .3s}
+canvas.wave{width:100%;height:110px;display:block;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
+video.cam{width:100%;max-height:62vh;border-radius:12px;background:#000;display:block;aspect-ratio:16/9;object-fit:contain}
+video.cam.mirror{transform:scaleX(-1)}
+.trouble details{border-top:1px solid var(--border);padding:12px 0}.trouble details:first-of-type{border-top:0;padding-top:0}
+.trouble summary{cursor:pointer;font-weight:600}.trouble ol{margin:8px 0 0;padding-left:22px;color:var(--muted)}.trouble li{margin-bottom:5px}
+.prose p{margin:0 0 10px;color:var(--muted)}.prose p:last-child{margin:0}.prose h3{margin:14px 0 6px;font-size:16px}
+.kbwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.kb{display:grid;gap:5px;min-width:760px;user-select:none}
+.kbrow{display:flex;gap:5px}
+.key{flex:1 1 0;min-width:0;height:44px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);display:grid;place-items:center;font-size:12px;font-family:var(--mono);color:var(--muted);transition:background .05s}
+.key.done{background:color-mix(in srgb,var(--good) 22%,var(--surface));color:var(--text);border-color:var(--good)}
+.key.down{background:var(--accent);color:#fff;border-color:var(--accent)}
+.key.gap{visibility:hidden}
+.pad{height:240px;border-radius:14px;border:2px dashed var(--border);background:var(--surface-2);display:grid;place-items:center;text-align:center;color:var(--muted);touch-action:none;user-select:none;padding:12px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.mbtn{flex:1 1 90px;padding:14px 8px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);text-align:center;font-size:14px}
+.mbtn b{display:block;font-size:22px;font-family:var(--mono)}
+.mbtn.done{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--surface))}.mbtn.down{background:var(--accent);color:#fff}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatches button{width:46px;min-height:46px;padding:0;border-radius:12px}
+#full{position:fixed;inset:0;z-index:5000;display:none;cursor:pointer}#full.on{display:block}
+#full span{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;transition:opacity .6s}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:36px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://veyndesk.github.io/device-test/webcam-test/#app", "name": "Webcam test", "alternateName": ["Camera test online", "Test my webcam"], "url": "https://veyndesk.github.io/device-test/webcam-test/", "description": "Free online webcam test. See your camera picture, resolution and frame rate, switch cameras and take a snapshot. Works on laptops and phones. Nothing is uploaded.", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "dateModified": "2026-12-11", "featureList": ["Live camera preview", "Resolution, frame rate and aspect ratio", "Camera picker and mirror view", "Snapshot download"], "publisher": {"@type": "Organization", "name": "Veyndesk", "url": "https://veyndesk.github.io/", "sameAs": ["https://github.com/veyndesk"]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Device Test", "item": "https://veyndesk.github.io/device-test/"}, {"@type": "ListItem", "position": 2, "name": "Webcam test", "item": "https://veyndesk.github.io/device-test/webcam-test/"}]}, {"@type": "HowTo", "name": "How to test your webcam", "step": [{"@type": "HowToStep", "position": 1, "name": "Press “Start webcam test”", "text": "Allow camera access when your browser asks."}, {"@type": "HowToStep", "position": 2, "name": "Check the picture", "text": "You should see yourself within a second or two."}, {"@type": "HowToStep", "position": 3, "name": "Read the details", "text": "Resolution and frame rate tell you how sharp and smooth you will look on a call."}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I check if my webcam is working?", "acceptedAnswer": {"@type": "Answer", "text": "Press Start and allow access. If your picture appears and the result says the webcam is working, the camera is fine."}}, {"@type": "Question", "name": "Why is my webcam showing a black screen?", "acceptedAnswer": {"@type": "Answer", "text": "Most often a privacy shutter covers the lens, the camera is switched off with a keyboard key, or another app such as Zoom or Teams is using it. Close other apps and check the shutter."}}, {"@type": "Question", "name": "What resolution is my webcam?", "acceptedAnswer": {"@type": "Answer", "text": "The test shows it under “Your camera”. 1280 × 720 is HD, 1920 × 1080 is Full HD. The browser reports the best mode the camera offers up to 1080p."}}, {"@type": "Question", "name": "What is a good frame rate for video calls?", "acceptedAnswer": {"@type": "Answer", "text": "30 fps looks smooth. Below 20 fps the picture looks choppy, which usually happens in a dark room because the camera slows down to gather light."}}, {"@type": "Question", "name": "Can I test my phone camera?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open this page on the phone, press Start, and use the Camera list to switch between the front and back cameras."}}, {"@type": "Question", "name": "Is my camera picture uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The video stays on your device. Photos you take are saved only to your own downloads."}}]}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2f6bff"/><path d="M9 16.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Device Test<small>by Veyndesk</small></span></a>
+    <div class="spacer"></div>
+    <a class="btn small-btn" href="../#tools" aria-label="All device tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All</span></a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="../">Device Test</a> › Webcam test</p>
+  <div class="hero"><h1>Webcam test</h1><p>Press Start to see yourself. The test shows your camera's resolution and frame rate so you know how you will look on a call.</p></div>
+  
+<div class="grid2">
+  <div class="card">
+    <video class="cam mirror" id="vid" autoplay playsinline muted></video>
+    <div class="row" style="margin-top:12px"><button class="primary big-btn" id="start">📷 Start webcam test</button><button id="stop" disabled>Stop</button><button id="snap" disabled>Take photo</button></div>
+    <p class="err" id="err" role="alert"></p>
+    <label class="field" style="margin-top:12px">Camera<select id="dev" disabled><option>Start the test to list cameras</option></select></label>
+    <label class="row" style="margin-top:10px;font-size:15px"><input type="checkbox" id="mir" checked style="width:20px;height:20px"> Mirror view</label>
+  </div>
+  <div class="stack">
+    <div class="result" aria-live="polite"><div class="k">Result</div><div class="verdict" id="verdict">Not started</div><p class="sub" id="vsub">Press Start and allow camera access.</p></div>
+    <div class="card"><div class="card-h"><h2>Your camera</h2></div><div class="lines" id="info"><div><span>Status</span><b>Waiting</b></div></div></div>
+  </div>
+</div>
+  <section class="info" id="tools"><div class="answer"><p><b>Quick answer:</b> To test your webcam online, press Start and allow camera access. If you see yourself, the camera works. The test also shows the resolution, such as 1280 × 720 (720p HD), and the frame rate. A black picture usually means a privacy shutter is closed or another app is using the camera.</p><p class="updated">Updated December 2026 · Free · No sign-up · Nothing is uploaded</p></div><div><h2>How to test your webcam</h2></div><div class="steps"><div class="card"><h3><b>1</b>Press “Start webcam test”</h3><p>Allow camera access when your browser asks.</p></div><div class="card"><h3><b>2</b>Check the picture</h3><p>You should see yourself within a second or two.</p></div><div class="card"><h3><b>3</b>Read the details</h3><p>Resolution and frame rate tell you how sharp and smooth you will look on a call.</p></div></div><div class="card trouble"><h2 style="font-size:18px;margin:0 0 14px">Webcam not working? Fix it by device</h2><details><summary>Chrome, Edge or Firefox: allow the site</summary><ol><li>Click the icon at the left of the address bar (a padlock or sliders icon).</li><li>Find <b>Camera</b> and set it to <b>Allow</b>.</li><li>Reload the page and press Start again.</li></ol></details><details><summary>Windows 11 and 10</summary><ol><li>Open <b>Settings → Privacy &amp; security → Camera</b> (Windows 10: Settings → Privacy → Camera).</li><li>Turn on <b>Camera access</b> and <b>Let desktop apps access your camera</b>.</li><li>Close other apps that use the camera, such as Zoom, Teams or the Camera app.</li><li>Look for a camera key (often F8 or F10 with a camera icon) or a sliding privacy shutter above the screen.</li></ol></details><details><summary>Mac (macOS)</summary><ol><li>Open <b>System Settings → Privacy &amp; Security → Camera</b> and switch on your browser.</li><li>Quit and reopen the browser.</li><li>Close FaceTime, Photo Booth or any other app using the camera.</li></ol></details><details><summary>Android</summary><ol><li>In Chrome, tap the icon at the left of the address bar, then <b>Permissions → Camera → Allow</b>.</li><li>Or open <b>Settings → Apps → Chrome → Permissions → Camera</b>.</li></ol></details><details><summary>iPhone and iPad</summary><ol><li>Open <b>Settings → Apps → Safari</b> (on older iOS: Settings → Safari).</li><li>Tap <b>Camera</b> and choose <b>Ask</b> or <b>Allow</b>.</li><li>Reload this page and tap Start.</li></ol></details><details><summary>External USB webcam</summary><ol><li>Plug it directly into the computer, not through a hub.</li><li>Choose it in the Camera list above.</li><li>Try another USB port or cable.</li></ol></details></div><div class="card prose"><h2 style='font-size:18px;margin:0 0 10px'>Looking better on camera</h2><p>Face a window or lamp. Light from the front raises the frame rate and removes grain. Put the camera at eye level, and wipe the lens: a smeared lens is the most common reason a good webcam looks soft.</p></div><div class="note si" lang="si"><b>සිංහලෙන්</b>Start ඔබා කැමරාවට අවසර දෙන්න. ඔබේ රූපය පෙනෙනවා නම් වෙබ් කැමරාව වැඩ කරයි. Resolution සහ frame rate එකද පෙන්වයි. වීඩියෝව ඔබේ උපාංගයෙන් පිටතට යන්නේ නැත.</div><div class="card faq"><h2 style="font-size:18px;margin:0 0 14px">Frequently asked questions</h2><details><summary>How do I check if my webcam is working?</summary><p>Press Start and allow access. If your picture appears and the result says the webcam is working, the camera is fine.</p></details><details><summary>Why is my webcam showing a black screen?</summary><p>Most often a privacy shutter covers the lens, the camera is switched off with a keyboard key, or another app such as Zoom or Teams is using it. Close other apps and check the shutter.</p></details><details><summary>What resolution is my webcam?</summary><p>The test shows it under “Your camera”. 1280 × 720 is HD, 1920 × 1080 is Full HD. The browser reports the best mode the camera offers up to 1080p.</p></details><details><summary>What is a good frame rate for video calls?</summary><p>30 fps looks smooth. Below 20 fps the picture looks choppy, which usually happens in a dark room because the camera slows down to gather light.</p></details><details><summary>Can I test my phone camera?</summary><p>Yes. Open this page on the phone, press Start, and use the Camera list to switch between the front and back cameras.</p></details><details><summary>Is my camera picture uploaded?</summary><p>No. The video stays on your device. Photos you take are saved only to your own downloads.</p></details></div><div><h2>More free device tests</h2></div><div class="tools"><a class="tool" href="../mic-test/"><span class="ic si" aria-hidden="true">🎤</span><div><b>Mic test</b><span>Check your microphone, see the level and hear a recording.</span></div></a><a class="tool" href="../webcam-test/" aria-current="page"><span class="ic si" aria-hidden="true">📷</span><div><b>Webcam test</b><span>See your camera, its resolution and frame rate.</span></div></a><a class="tool" href="../speaker-test/"><span class="ic si" aria-hidden="true">🔊</span><div><b>Speaker test</b><span>Left and right speaker or headphone check with test tones.</span></div></a><a class="tool" href="../keyboard-test/"><span class="ic si" aria-hidden="true">⌨️</span><div><b>Keyboard test</b><span>Press every key to find dead, stuck or double-typing keys.</span></div></a><a class="tool" href="../mouse-test/"><span class="ic si" aria-hidden="true">🖱️</span><div><b>Mouse test</b><span>Test buttons, double-click, scroll wheel and polling rate.</span></div></a><a class="tool" href="../screen-test/"><span class="ic si" aria-hidden="true">🖥️</span><div><b>Screen &amp; dead pixel test</b><span>Full-screen colours to find dead or stuck pixels.</span></div></a><a class="tool" href="https://veyndesk.github.io/"><span class="ic si" aria-hidden="true">🖧</span><div><b>Veyndesk remote desktop</b><span>Free, open-source remote desktop for Windows, macOS and Linux.</span></div></a><a class="tool" href="https://veyndesk.github.io/lk-calculators/"><span class="ic si" aria-hidden="true">🧮</span><div><b>Sri Lanka calculators</b><span>NIC, salary and APIT, CEB bill, loan instalments.</span></div></a><a class="tool" href="https://veyndesk.github.io/sinhala/"><span class="ic si" aria-hidden="true">අ</span><div><b>Sinhala tools</b><span>Singlish to Sinhala typing and keyboard.</span></div></a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> <a href="https://veyndesk.github.io/">Veyndesk</a></span>
+    <a href="../">All device tests</a>
+    <a href="https://veyndesk.github.io/">Veyndesk remote desktop</a>
+    <a href="https://veyndesk.github.io/lk-calculators/">Sri Lanka calculators</a>
+    <a href="https://veyndesk.github.io/sinhala/">Sinhala tools</a>
+    <a href="https://veyndesk.github.io/Locationtracker/tools/">Location tools</a>
+    <a href="https://github.com/veyndesk/device-test" rel="noopener">Source on GitHub</a>
+    <span>Tests run on your device. Nothing is recorded or uploaded.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/device.js"></script>
+
+<script>
+
+const { $, lines, mediaError, fillDevices, download } = DT;
+let stream, timer; const v = $('vid');
+async function start(id) {
+  stop(); $('err').textContent = '';
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: id ? { deviceId: { exact: id }, width: { ideal: 1920 }, height: { ideal: 1080 } } : { width: { ideal: 1920 }, height: { ideal: 1080 } } }); }
+  catch (e) { $('err').textContent = mediaError(e, 'camera'); $('verdict').textContent = 'Could not start'; $('vsub').textContent = 'See the message on the left, then try again.'; return; }
+  v.srcObject = stream; await v.play().catch(() => {});
+  const tr = stream.getVideoTracks()[0], s = tr.getSettings ? tr.getSettings() : {};
+  await fillDevices($('dev'), 'videoinput', s.deviceId);
+  $('start').disabled = true; $('stop').disabled = false; $('snap').disabled = false;
+  let frames = 0, last = performance.now(), fps = 0, dark = false;
+  const count = () => { frames++; if (stream && v.requestVideoFrameCallback) v.requestVideoFrameCallback(count); };
+  if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(count);
+  const c = document.createElement('canvas'); c.width = 32; c.height = 18; const g = c.getContext('2d', { willReadFrequently: true });
+  timer = setInterval(() => {
+    const now = performance.now(); fps = v.requestVideoFrameCallback ? Math.round(frames * 1000 / (now - last)) : Math.round(s.frameRate || 0); frames = 0; last = now;
+    const w = v.videoWidth, h = v.videoHeight; if (!w) return;
+    try { g.drawImage(v, 0, 0, 32, 18); const d = g.getImageData(0, 0, 32, 18).data; let sum = 0; for (let i = 0; i < d.length; i += 4) sum += d[i] + d[i + 1] + d[i + 2]; dark = sum / (d.length / 4 * 3) < 12; } catch {}
+    const gcd = (a, b) => b ? gcd(b, a % b) : a, k = gcd(w, h), mp = (w * h / 1e6).toFixed(1);
+    const name = h >= 2160 ? '4K' : h >= 1440 ? '1440p' : h >= 1080 ? '1080p Full HD' : h >= 720 ? '720p HD' : h >= 480 ? '480p' : 'low resolution';
+    lines($('info'), [['Device', tr.label || 'Camera'], ['Resolution', w + ' × ' + h + ' (' + name + ')'], ['Megapixels', mp + ' MP'], ['Frame rate', fps ? fps + ' fps' : 'measuring…'], ['Aspect ratio', (w / k) + ':' + (h / k)], ['Facing', s.facingMode || 'not reported']]);
+    if (dark) { $('verdict').innerHTML = '<span class="warn">Camera is on, but the picture is black</span>'; $('vsub').textContent = 'Check for a privacy shutter or cover over the lens, or a camera-off key on the keyboard.'; }
+    else { $('verdict').innerHTML = '<span class="good">✓ Your webcam is working</span>'; $('vsub').textContent = name + (fps ? ' at ' + fps + ' fps' : '') + (h < 720 ? '. The picture is low resolution; a call may look soft.' : fps && fps < 20 ? '. The frame rate is low; add more light to the room.' : '. Good for video calls.'); }
+  }, 1000);
+}
+function stop() { clearInterval(timer); if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; v.srcObject = null; $('start').disabled = false; $('stop').disabled = true; $('snap').disabled = true; }
+$('start').addEventListener('click', () => start()); $('stop').addEventListener('click', () => { stop(); $('verdict').textContent = 'Stopped'; $('vsub').textContent = ''; });
+$('dev').addEventListener('change', () => start($('dev').value));
+$('mir').addEventListener('change', () => v.classList.toggle('mirror', $('mir').checked));
+$('snap').addEventListener('click', () => { const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; const g = c.getContext('2d'); if ($('mir').checked) { g.translate(c.width, 0); g.scale(-1, 1); } g.drawImage(v, 0, 0); c.toBlob((b) => b && download(b, 'webcam-test.jpg'), 'image/jpeg', 0.92); });
+
+</script>
+</body>
+</html>
