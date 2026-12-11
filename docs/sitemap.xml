@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://veyndesk.github.io/device-test/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
+  <url><loc>https://veyndesk.github.io/device-test/mic-test/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://veyndesk.github.io/device-test/webcam-test/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://veyndesk.github.io/device-test/speaker-test/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://veyndesk.github.io/device-test/keyboard-test/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://veyndesk.github.io/device-test/mouse-test/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://veyndesk.github.io/device-test/screen-test/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+</urlset>

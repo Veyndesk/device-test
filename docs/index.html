@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Device Test Online – Mic, Webcam, Speaker, Keyboard, Screen</title>
+<meta name="description" content="Free online tests for your microphone, webcam, speakers, keyboard, mouse and screen. Check your hardware in seconds before a call. No download, nothing recorded.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://veyndesk.github.io/device-test/">
+<link rel="alternate" hreflang="en" href="https://veyndesk.github.io/device-test/"><link rel="alternate" hreflang="x-default" href="https://veyndesk.github.io/device-test/">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Veyndesk">
+<meta property="og:title" content="Device Test Online – Mic, Webcam, Speaker, Keyboard, Screen"><meta property="og:description" content="Free online tests for your microphone, webcam, speakers, keyboard, mouse and screen. Check your hardware in seconds before a call. No download, nothing recorded.">
+<meta property="og:url" content="https://veyndesk.github.io/device-test/"><meta property="og:image" content="https://veyndesk.github.io/device-test/og-image.png"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="site.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="vendor/fonts/noto-sans-sinhala-sinhala-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/tools.css">
+<style>
+@font-face{font-family:"Noto Sans Sinhala";font-weight:400;font-display:swap;src:url(vendor/fonts/noto-sans-sinhala-sinhala-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Sinhala";font-weight:700;font-display:swap;src:url(vendor/fonts/noto-sans-sinhala-sinhala-700-normal.woff2) format("woff2")}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Sinhala","Iskoola Pota",sans-serif}
+.si{font-family:"Noto Sans Sinhala","Iskoola Pota","Nirmala UI",sans-serif}
+textarea{font:inherit;font-size:18px;line-height:1.7;width:100%;min-height:150px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);color:var(--text);resize:vertical}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.out{font-size:clamp(20px,4.6vw,26px);line-height:1.75;min-height:120px;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:14px;background:var(--surface);border:1px dashed var(--border)}
+.out:empty::before{content:attr(data-empty);color:var(--muted);font-size:16px}
+.answer{border-left:4px solid var(--accent);background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.answer p{margin:0}
+.map-table{width:100%;border-collapse:collapse;font-size:15px}
+.map-table th,.map-table td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left}
+.map-table th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.map-table td.si{font-size:22px}
+.map-table code{font-size:14px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.updated{font-size:13px;color:var(--muted);margin:6px 0 0}
+
+.lines{display:grid;margin:0;min-width:0}
+.lines>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:15px}
+.lines>div:last-child{border-bottom:0}.lines>div>span{min-width:0;color:var(--muted)}
+.lines b{font-family:var(--mono);text-align:right;overflow-wrap:anywhere;font-size:14.5px}
+.verdict{font-size:clamp(22px,5.5vw,30px);font-weight:750;letter-spacing:-.02em;margin:4px 0}
+.err{color:var(--bad);font-size:14.5px;margin:10px 0 0}
+.meter{height:22px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden;position:relative}
+.meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--good),var(--good) 70%,var(--warn) 85%,var(--bad));transition:width .06s linear}
+.meter>u{position:absolute;top:0;bottom:0;width:3px;background:var(--text);left:0;transition:left .3s}
+canvas.wave{width:100%;height:110px;display:block;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
+video.cam{width:100%;max-height:62vh;border-radius:12px;background:#000;display:block;aspect-ratio:16/9;object-fit:contain}
+video.cam.mirror{transform:scaleX(-1)}
+.trouble details{border-top:1px solid var(--border);padding:12px 0}.trouble details:first-of-type{border-top:0;padding-top:0}
+.trouble summary{cursor:pointer;font-weight:600}.trouble ol{margin:8px 0 0;padding-left:22px;color:var(--muted)}.trouble li{margin-bottom:5px}
+.prose p{margin:0 0 10px;color:var(--muted)}.prose p:last-child{margin:0}.prose h3{margin:14px 0 6px;font-size:16px}
+.kbwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.kb{display:grid;gap:5px;min-width:760px;user-select:none}
+.kbrow{display:flex;gap:5px}
+.key{flex:1 1 0;min-width:0;height:44px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);display:grid;place-items:center;font-size:12px;font-family:var(--mono);color:var(--muted);transition:background .05s}
+.key.done{background:color-mix(in srgb,var(--good) 22%,var(--surface));color:var(--text);border-color:var(--good)}
+.key.down{background:var(--accent);color:#fff;border-color:var(--accent)}
+.key.gap{visibility:hidden}
+.pad{height:240px;border-radius:14px;border:2px dashed var(--border);background:var(--surface-2);display:grid;place-items:center;text-align:center;color:var(--muted);touch-action:none;user-select:none;padding:12px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.mbtn{flex:1 1 90px;padding:14px 8px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);text-align:center;font-size:14px}
+.mbtn b{display:block;font-size:22px;font-family:var(--mono)}
+.mbtn.done{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--surface))}.mbtn.down{background:var(--accent);color:#fff}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatches button{width:46px;min-height:46px;padding:0;border-radius:12px}
+#full{position:fixed;inset:0;z-index:5000;display:none;cursor:pointer}#full.on{display:block}
+#full span{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;transition:opacity .6s}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:36px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://veyndesk.github.io/device-test/#app", "name": "Device Test", "alternateName": ["Online device test", "Hardware test online"], "url": "https://veyndesk.github.io/device-test/", "description": "Free online tests for your microphone, webcam, speakers, keyboard, mouse and screen. Check your hardware in seconds before a call. No download, nothing recorded.", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "dateModified": "2026-12-11", "featureList": ["Microphone test with level meter and playback", "Webcam test with resolution and frame rate", "Left/right speaker test", "Keyboard tester with rollover and chatter detection", "Mouse button and scroll test", "Dead pixel screen test"], "publisher": {"@type": "Organization", "name": "Veyndesk", "url": "https://veyndesk.github.io/", "sameAs": ["https://github.com/veyndesk"]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Device Test", "item": "https://veyndesk.github.io/device-test/"}]}, {"@type": "HowTo", "name": "How to test your device online", "step": [{"@type": "HowToStep", "position": 1, "name": "Pick a test", "text": "Choose the device you want to check from the list above."}, {"@type": "HowToStep", "position": 2, "name": "Allow access if asked", "text": "The mic and webcam tests need your permission. The other tests need none."}, {"@type": "HowToStep", "position": 3, "name": "Read the result", "text": "Each test tells you in plain words whether the device works and what to try if it does not."}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which devices can I test here?", "acceptedAnswer": {"@type": "Answer", "text": "Microphone, webcam, speakers or headphones, keyboard, mouse and screen. Every test is free and works on Windows, macOS, Linux, Android, iPhone and iPad."}}, {"@type": "Question", "name": "Do I need to install anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. The tests use features built into modern browsers such as Chrome, Edge, Firefox and Safari."}}, {"@type": "Question", "name": "Is anything recorded or uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The test runs inside your browser on your own device. Audio, video and key presses are not sent to any server, and nothing is stored after you close the page."}}, {"@type": "Question", "name": "Why test before a remote support session?", "acceptedAnswer": {"@type": "Answer", "text": "A working microphone, camera and keyboard save time when someone connects to help you. If you use Veyndesk remote desktop, run these tests first."}}]}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2f6bff"/><path d="M9 16.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Device Test<small>by Veyndesk</small></span></a>
+    <div class="spacer"></div>
+    <a class="btn small-btn" href="./#tools" aria-label="All device tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All</span></a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<main class="wrap">
+  
+  <div class="hero"><h1>Test your mic, camera, keyboard and screen</h1><p>Six quick hardware checks that run in your browser. Use them before a video call, a remote support session or when something stops working. Nothing is installed and nothing is recorded.</p></div>
+  <div class="tools"><a class="tool" href="mic-test/"><span class="ic si" aria-hidden="true">🎤</span><div><b>Mic test</b><span>Check your microphone, see the level and hear a recording.</span></div></a><a class="tool" href="webcam-test/"><span class="ic si" aria-hidden="true">📷</span><div><b>Webcam test</b><span>See your camera, its resolution and frame rate.</span></div></a><a class="tool" href="speaker-test/"><span class="ic si" aria-hidden="true">🔊</span><div><b>Speaker test</b><span>Left and right speaker or headphone check with test tones.</span></div></a><a class="tool" href="keyboard-test/"><span class="ic si" aria-hidden="true">⌨️</span><div><b>Keyboard test</b><span>Press every key to find dead, stuck or double-typing keys.</span></div></a><a class="tool" href="mouse-test/"><span class="ic si" aria-hidden="true">🖱️</span><div><b>Mouse test</b><span>Test buttons, double-click, scroll wheel and polling rate.</span></div></a><a class="tool" href="screen-test/"><span class="ic si" aria-hidden="true">🖥️</span><div><b>Screen &amp; dead pixel test</b><span>Full-screen colours to find dead or stuck pixels.</span></div></a></div>
+  <section class="info" id="tools"><div class="answer"><p><b>Quick answer:</b> To check your hardware online, open the test for the device, press Start and allow access if the browser asks. The mic test shows a live level and lets you hear a recording, the webcam test shows your picture with its resolution, the speaker test plays left and right tones, and the keyboard, mouse and screen tests show each key, button or pixel working.</p><p class="updated">Updated December 2026 · Free · No sign-up · Nothing is uploaded</p></div><div><h2>How to test your device online</h2></div><div class="steps"><div class="card"><h3><b>1</b>Pick a test</h3><p>Choose the device you want to check from the list above.</p></div><div class="card"><h3><b>2</b>Allow access if asked</h3><p>The mic and webcam tests need your permission. The other tests need none.</p></div><div class="card"><h3><b>3</b>Read the result</h3><p>Each test tells you in plain words whether the device works and what to try if it does not.</p></div></div><div class="card prose"><h2 style='font-size:18px;margin:0 0 10px'>When to run a device test</h2><p><b>Before a video call or interview.</b> Check the mic, camera and speakers a few minutes early, so you are not fixing settings while people wait.</p><p><b>Before a remote support session.</b> If someone is going to connect to your computer with <a href='https://veyndesk.github.io/'>Veyndesk remote desktop</a>, a quick keyboard, mouse and screen check tells them what already works.</p><p><b>When buying or selling a used laptop, phone or monitor.</b> The keyboard, dead pixel and speaker tests take two minutes and show faults a quick look would miss.</p><p><b>When something suddenly stops working.</b> Each test tells you whether the fault is the device, a permission or a setting, and what to try next.</p></div><div class="note si" lang="si"><b>සිංහලෙන්</b>ඔබේ මයික්‍රෆෝනය, වෙබ් කැමරාව, ස්පීකර්, කීබෝඩ්, මවුස් සහ තිරය නිවැරදිව වැඩ කරනවාදැයි බ්‍රවුසරයෙන්ම නොමිලේ පරීක්ෂා කරන්න. කිසිවක් ඉන්ස්ටෝල් කිරීමට අවශ්‍ය නැත, කිසිවක් පටිගත හෝ අප්ලෝඩ් වන්නේ නැත.</div><div class="card faq"><h2 style="font-size:18px;margin:0 0 14px">Frequently asked questions</h2><details><summary>Which devices can I test here?</summary><p>Microphone, webcam, speakers or headphones, keyboard, mouse and screen. Every test is free and works on Windows, macOS, Linux, Android, iPhone and iPad.</p></details><details><summary>Do I need to install anything?</summary><p>No. The tests use features built into modern browsers such as Chrome, Edge, Firefox and Safari.</p></details><details><summary>Is anything recorded or uploaded?</summary><p>No. The test runs inside your browser on your own device. Audio, video and key presses are not sent to any server, and nothing is stored after you close the page.</p></details><details><summary>Why test before a remote support session?</summary><p>A working microphone, camera and keyboard save time when someone connects to help you. If you use Veyndesk remote desktop, run these tests first.</p></details></div><div><h2>More free device tests</h2></div><div class="tools"><a class="tool" href="mic-test/"><span class="ic si" aria-hidden="true">🎤</span><div><b>Mic test</b><span>Check your microphone, see the level and hear a recording.</span></div></a><a class="tool" href="webcam-test/"><span class="ic si" aria-hidden="true">📷</span><div><b>Webcam test</b><span>See your camera, its resolution and frame rate.</span></div></a><a class="tool" href="speaker-test/"><span class="ic si" aria-hidden="true">🔊</span><div><b>Speaker test</b><span>Left and right speaker or headphone check with test tones.</span></div></a><a class="tool" href="keyboard-test/"><span class="ic si" aria-hidden="true">⌨️</span><div><b>Keyboard test</b><span>Press every key to find dead, stuck or double-typing keys.</span></div></a><a class="tool" href="mouse-test/"><span class="ic si" aria-hidden="true">🖱️</span><div><b>Mouse test</b><span>Test buttons, double-click, scroll wheel and polling rate.</span></div></a><a class="tool" href="screen-test/"><span class="ic si" aria-hidden="true">🖥️</span><div><b>Screen &amp; dead pixel test</b><span>Full-screen colours to find dead or stuck pixels.</span></div></a><a class="tool" href="https://veyndesk.github.io/"><span class="ic si" aria-hidden="true">🖧</span><div><b>Veyndesk remote desktop</b><span>Free, open-source remote desktop for Windows, macOS and Linux.</span></div></a><a class="tool" href="https://veyndesk.github.io/lk-calculators/"><span class="ic si" aria-hidden="true">🧮</span><div><b>Sri Lanka calculators</b><span>NIC, salary and APIT, CEB bill, loan instalments.</span></div></a><a class="tool" href="https://veyndesk.github.io/sinhala/"><span class="ic si" aria-hidden="true">අ</span><div><b>Sinhala tools</b><span>Singlish to Sinhala typing and keyboard.</span></div></a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> <a href="https://veyndesk.github.io/">Veyndesk</a></span>
+    <a href="./">All device tests</a>
+    <a href="https://veyndesk.github.io/">Veyndesk remote desktop</a>
+    <a href="https://veyndesk.github.io/lk-calculators/">Sri Lanka calculators</a>
+    <a href="https://veyndesk.github.io/sinhala/">Sinhala tools</a>
+    <a href="https://veyndesk.github.io/Locationtracker/tools/">Location tools</a>
+    <a href="https://github.com/veyndesk/device-test" rel="noopener">Source on GitHub</a>
+    <span>Tests run on your device. Nothing is recorded or uploaded.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/device.js"></script>
+
+<script>
+
+</script>
+</body>
+</html>

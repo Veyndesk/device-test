@@ -1,0 +1,16 @@
+# Device Test by Veyndesk
+
+> Free online hardware tests that run entirely in the browser. Nothing is recorded, stored or uploaded.
+> Site: https://veyndesk.github.io/device-test/  ·  Publisher: Veyndesk (https://veyndesk.github.io/), maker of the free, open-source Veyndesk remote desktop.
+
+## Tests
+- [Mic test](https://veyndesk.github.io/device-test/mic-test/): live level meter and waveform, 5-second record and playback, microphone picker; shows device name, sample rate, channels, echo cancellation, noise suppression and auto gain. Verdicts: working, too quiet, too loud (clipping), no sound. Fix steps for Windows 11/10, macOS, Android, iPhone/iPad, Linux and headsets.
+- [Webcam test](https://veyndesk.github.io/device-test/webcam-test/): live preview, resolution (e.g. 1920 × 1080, 1080p Full HD), measured frame rate, aspect ratio, camera picker, mirror view, snapshot. Detects a black picture (privacy shutter or camera in use).
+- [Speaker test](https://veyndesk.github.io/device-test/speaker-test/): left, right and both-channel sine tones, adjustable pitch and volume, 20 Hz – 16 kHz sweep.
+- [Keyboard test](https://veyndesk.github.io/device-test/keyboard-test/): on-screen keyboard lights each key pressed; counts keys tested, most keys held at once (rollover/NKRO), flags chatter (re-press within 25 ms); shows key, code and location.
+- [Mouse test](https://veyndesk.github.io/device-test/mouse-test/): left, middle, right, back and forward buttons, accidental double-click (bounce under 40 ms) detection, scroll wheel both ways, polling-rate estimate.
+- [Screen and dead pixel test](https://veyndesk.github.io/device-test/screen-test/): full-screen black, white, red, green, blue, grey and more; shows physical resolution, pixel ratio, colour depth and measured refresh rate. A dead pixel stays black on every colour; a stuck pixel stays one colour.
+
+## Related
+- [Veyndesk remote desktop](https://veyndesk.github.io/)
+- [Sri Lanka calculators](https://veyndesk.github.io/lk-calculators/) · [Sinhala tools](https://veyndesk.github.io/sinhala/) · [Location tools](https://veyndesk.github.io/Locationtracker/tools/)
