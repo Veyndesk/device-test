@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mouse Test – Check Buttons, Double Click &amp; Scroll Wheel Online</title>
+<meta name="description" content="Free online mouse test. Check left, right, middle and side buttons, find accidental double clicks, test the scroll wheel and measure polling rate. No download.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://veyndesk.github.io/device-test/mouse-test/">
+<link rel="alternate" hreflang="en" href="https://veyndesk.github.io/device-test/mouse-test/"><link rel="alternate" hreflang="x-default" href="https://veyndesk.github.io/device-test/mouse-test/">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Veyndesk">
+<meta property="og:title" content="Mouse Test – Check Buttons, Double Click &amp; Scroll Wheel Online"><meta property="og:description" content="Free online mouse test. Check left, right, middle and side buttons, find accidental double clicks, test the scroll wheel and measure polling rate. No download.">
+<meta property="og:url" content="https://veyndesk.github.io/device-test/mouse-test/"><meta property="og:image" content="https://veyndesk.github.io/device-test/og-image.png"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="manifest" href="../site.webmanifest"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../vendor/fonts/noto-sans-sinhala-sinhala-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/tools.css">
+<style>
+@font-face{font-family:"Noto Sans Sinhala";font-weight:400;font-display:swap;src:url(../vendor/fonts/noto-sans-sinhala-sinhala-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Sinhala";font-weight:700;font-display:swap;src:url(../vendor/fonts/noto-sans-sinhala-sinhala-700-normal.woff2) format("woff2")}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Sinhala","Iskoola Pota",sans-serif}
+.si{font-family:"Noto Sans Sinhala","Iskoola Pota","Nirmala UI",sans-serif}
+textarea{font:inherit;font-size:18px;line-height:1.7;width:100%;min-height:150px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);color:var(--text);resize:vertical}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.out{font-size:clamp(20px,4.6vw,26px);line-height:1.75;min-height:120px;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:14px;background:var(--surface);border:1px dashed var(--border)}
+.out:empty::before{content:attr(data-empty);color:var(--muted);font-size:16px}
+.answer{border-left:4px solid var(--accent);background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.answer p{margin:0}
+.map-table{width:100%;border-collapse:collapse;font-size:15px}
+.map-table th,.map-table td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left}
+.map-table th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.map-table td.si{font-size:22px}
+.map-table code{font-size:14px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.updated{font-size:13px;color:var(--muted);margin:6px 0 0}
+
+.lines{display:grid;margin:0;min-width:0}
+.lines>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:15px}
+.lines>div:last-child{border-bottom:0}.lines>div>span{min-width:0;color:var(--muted)}
+.lines b{font-family:var(--mono);text-align:right;overflow-wrap:anywhere;font-size:14.5px}
+.verdict{font-size:clamp(22px,5.5vw,30px);font-weight:750;letter-spacing:-.02em;margin:4px 0}
+.err{color:var(--bad);font-size:14.5px;margin:10px 0 0}
+.meter{height:22px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden;position:relative}
+.meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--good),var(--good) 70%,var(--warn) 85%,var(--bad));transition:width .06s linear}
+.meter>u{position:absolute;top:0;bottom:0;width:3px;background:var(--text);left:0;transition:left .3s}
+canvas.wave{width:100%;height:110px;display:block;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
+video.cam{width:100%;max-height:62vh;border-radius:12px;background:#000;display:block;aspect-ratio:16/9;object-fit:contain}
+video.cam.mirror{transform:scaleX(-1)}
+.trouble details{border-top:1px solid var(--border);padding:12px 0}.trouble details:first-of-type{border-top:0;padding-top:0}
+.trouble summary{cursor:pointer;font-weight:600}.trouble ol{margin:8px 0 0;padding-left:22px;color:var(--muted)}.trouble li{margin-bottom:5px}
+.prose p{margin:0 0 10px;color:var(--muted)}.prose p:last-child{margin:0}.prose h3{margin:14px 0 6px;font-size:16px}
+.kbwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.kb{display:grid;gap:5px;min-width:760px;user-select:none}
+.kbrow{display:flex;gap:5px}
+.key{flex:1 1 0;min-width:0;height:44px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);display:grid;place-items:center;font-size:12px;font-family:var(--mono);color:var(--muted);transition:background .05s}
+.key.done{background:color-mix(in srgb,var(--good) 22%,var(--surface));color:var(--text);border-color:var(--good)}
+.key.down{background:var(--accent);color:#fff;border-color:var(--accent)}
+.key.gap{visibility:hidden}
+.pad{height:240px;border-radius:14px;border:2px dashed var(--border);background:var(--surface-2);display:grid;place-items:center;text-align:center;color:var(--muted);touch-action:none;user-select:none;padding:12px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.mbtn{flex:1 1 90px;padding:14px 8px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);text-align:center;font-size:14px}
+.mbtn b{display:block;font-size:22px;font-family:var(--mono)}
+.mbtn.done{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--surface))}.mbtn.down{background:var(--accent);color:#fff}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatches button{width:46px;min-height:46px;padding:0;border-radius:12px}
+#full{position:fixed;inset:0;z-index:5000;display:none;cursor:pointer}#full.on{display:block}
+#full span{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;transition:opacity .6s}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:36px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://veyndesk.github.io/device-test/mouse-test/#app", "name": "Mouse test", "alternateName": ["Mouse button test", "Double click test", "Scroll wheel test"], "url": "https://veyndesk.github.io/device-test/mouse-test/", "description": "Free online mouse test. Check left, right, middle and side buttons, find accidental double clicks, test the scroll wheel and measure polling rate. No download.", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "dateModified": "2026-12-11", "featureList": ["Left, right, middle, back and forward buttons", "Accidental double-click detection", "Scroll wheel up and down", "Polling rate estimate"], "publisher": {"@type": "Organization", "name": "Veyndesk", "url": "https://veyndesk.github.io/", "sameAs": ["https://github.com/veyndesk"]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Device Test", "item": "https://veyndesk.github.io/device-test/"}, {"@type": "ListItem", "position": 2, "name": "Mouse test", "item": "https://veyndesk.github.io/device-test/mouse-test/"}]}, {"@type": "HowTo", "name": "How to test your mouse", "step": [{"@type": "HowToStep", "position": 1, "name": "Click inside the test area", "text": "Press left, right, middle and any side buttons."}, {"@type": "HowToStep", "position": 2, "name": "Scroll up and down", "text": "Both directions should count steadily, without jumping backwards."}, {"@type": "HowToStep", "position": 3, "name": "Move quickly in circles", "text": "The polling rate shows how often the mouse reports its position."}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I test if my mouse is double clicking?", "acceptedAnswer": {"@type": "Answer", "text": "Click slowly, one click at a time, about 20 times. If “Suspected bounce” rises above zero, the mouse is sending extra clicks you did not make."}}, {"@type": "Question", "name": "Why does my middle or side button not register?", "acceptedAnswer": {"@type": "Answer", "text": "Some browsers reserve the back and forward buttons for navigation, and some mice need the maker's software to enable extra buttons. Try another browser before deciding the button is faulty."}}, {"@type": "Question", "name": "What is polling rate?", "acceptedAnswer": {"@type": "Answer", "text": "How many times a second the mouse reports its position. Office mice report about 125 times a second; gaming mice 500 to 1000 or more. The browser limits what it can measure, so treat the figure as a minimum."}}, {"@type": "Question", "name": "My scroll wheel jumps up and down. Is it broken?", "acceptedAnswer": {"@type": "Answer", "text": "A wheel that counts both directions when you roll one way has a worn or dusty encoder. Blowing air into the wheel gap often helps."}}, {"@type": "Question", "name": "Can I test a laptop touchpad?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Taps and clicks count as buttons, and two-finger scrolling counts as the wheel."}}]}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2f6bff"/><path d="M9 16.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Device Test<small>by Veyndesk</small></span></a>
+    <div class="spacer"></div>
+    <a class="btn small-btn" href="../#tools" aria-label="All device tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All</span></a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="../">Device Test</a> › Mouse test</p>
+  <div class="hero"><h1>Mouse test</h1><p>Click, scroll and move inside the test area. Each button lights up when it works, and unwanted double clicks are counted.</p></div>
+  
+<div class="grid2">
+  <div class="card stack">
+    <div class="pad" id="pad">Click every mouse button here.<br>Scroll the wheel up and down.<br>Move the mouse quickly in circles.</div>
+    <div class="btns">
+      <div class="mbtn" data-b="0"><b id="c0">0</b>Left</div><div class="mbtn" data-b="1"><b id="c1">0</b>Middle</div><div class="mbtn" data-b="2"><b id="c2">0</b>Right</div>
+      <div class="mbtn" data-b="3"><b id="c3">0</b>Back</div><div class="mbtn" data-b="4"><b id="c4">0</b>Forward</div></div>
+    <div class="btns"><div class="mbtn" id="su"><b id="cu">0</b>Scroll up</div><div class="mbtn" id="sd"><b id="cd">0</b>Scroll down</div></div>
+    <div class="row"><button id="reset">Reset</button></div>
+  </div>
+  <div class="stack">
+    <div class="result" aria-live="polite"><div class="k">Result</div><div class="verdict" id="verdict">Waiting for a click</div><p class="sub" id="vsub">Use the test area on the left.</p></div>
+    <div class="card"><div class="lines" id="info"></div></div>
+  </div>
+</div>
+  <section class="info" id="tools"><div class="answer"><p><b>Quick answer:</b> To test a mouse online, click each button inside the test area and scroll the wheel both ways. Each button lights up when the browser receives it. If a single click is counted twice within 40 milliseconds, the switch is bouncing, which is the usual cause of unwanted double clicks.</p><p class="updated">Updated December 2026 · Free · No sign-up · Nothing is uploaded</p></div><div><h2>How to test your mouse</h2></div><div class="steps"><div class="card"><h3><b>1</b>Click inside the test area</h3><p>Press left, right, middle and any side buttons.</p></div><div class="card"><h3><b>2</b>Scroll up and down</h3><p>Both directions should count steadily, without jumping backwards.</p></div><div class="card"><h3><b>3</b>Move quickly in circles</h3><p>The polling rate shows how often the mouse reports its position.</p></div></div><div class="card trouble"><h2 style="font-size:18px;margin:0 0 14px">Mouse problems and fixes</h2><details><summary>Double clicks when you click once</summary><ol><li>Confirm it here: click slowly and watch “Suspected bounce”.</li><li>Windows: open <b>Settings → Bluetooth &amp; devices → Mouse → Additional mouse settings</b> and lower the double-click speed.</li><li>A bouncing switch is wear, not a setting. Under warranty, ask for a replacement.</li></ol></details><details><summary>Pointer jumps or freezes</summary><ol><li>Clean the sensor window underneath and use a plain, non-reflective surface.</li><li>For a wireless mouse, replace the battery and plug the receiver into a front USB port.</li><li>Move other wireless devices away from the receiver.</li></ol></details><details><summary>Scroll wheel skips</summary><ol><li>Blow air into the gap around the wheel while turning it.</li><li>Check the scroll setting: Windows <b>Settings → Bluetooth &amp; devices → Mouse</b>; Mac <b>System Settings → Mouse</b>.</li></ol></details></div><div class="note si" lang="si"><b>සිංහලෙන්</b>පරීක්ෂණ කොටුව තුළ මවුස් එකේ සෑම බොත්තමක්ම ඔබා, scroll wheel එක උඩට සහ පහළට කරකවන්න. වැඩ කරන බොත්තම් කොළ පාටින් පෙන්වයි.</div><div class="card faq"><h2 style="font-size:18px;margin:0 0 14px">Frequently asked questions</h2><details><summary>How do I test if my mouse is double clicking?</summary><p>Click slowly, one click at a time, about 20 times. If “Suspected bounce” rises above zero, the mouse is sending extra clicks you did not make.</p></details><details><summary>Why does my middle or side button not register?</summary><p>Some browsers reserve the back and forward buttons for navigation, and some mice need the maker&#x27;s software to enable extra buttons. Try another browser before deciding the button is faulty.</p></details><details><summary>What is polling rate?</summary><p>How many times a second the mouse reports its position. Office mice report about 125 times a second; gaming mice 500 to 1000 or more. The browser limits what it can measure, so treat the figure as a minimum.</p></details><details><summary>My scroll wheel jumps up and down. Is it broken?</summary><p>A wheel that counts both directions when you roll one way has a worn or dusty encoder. Blowing air into the wheel gap often helps.</p></details><details><summary>Can I test a laptop touchpad?</summary><p>Yes. Taps and clicks count as buttons, and two-finger scrolling counts as the wheel.</p></details></div><div><h2>More free device tests</h2></div><div class="tools"><a class="tool" href="../mic-test/"><span class="ic si" aria-hidden="true">🎤</span><div><b>Mic test</b><span>Check your microphone, see the level and hear a recording.</span></div></a><a class="tool" href="../webcam-test/"><span class="ic si" aria-hidden="true">📷</span><div><b>Webcam test</b><span>See your camera, its resolution and frame rate.</span></div></a><a class="tool" href="../speaker-test/"><span class="ic si" aria-hidden="true">🔊</span><div><b>Speaker test</b><span>Left and right speaker or headphone check with test tones.</span></div></a><a class="tool" href="../keyboard-test/"><span class="ic si" aria-hidden="true">⌨️</span><div><b>Keyboard test</b><span>Press every key to find dead, stuck or double-typing keys.</span></div></a><a class="tool" href="../mouse-test/" aria-current="page"><span class="ic si" aria-hidden="true">🖱️</span><div><b>Mouse test</b><span>Test buttons, double-click, scroll wheel and polling rate.</span></div></a><a class="tool" href="../screen-test/"><span class="ic si" aria-hidden="true">🖥️</span><div><b>Screen &amp; dead pixel test</b><span>Full-screen colours to find dead or stuck pixels.</span></div></a><a class="tool" href="https://veyndesk.github.io/"><span class="ic si" aria-hidden="true">🖧</span><div><b>Veyndesk remote desktop</b><span>Free, open-source remote desktop for Windows, macOS and Linux.</span></div></a><a class="tool" href="https://veyndesk.github.io/lk-calculators/"><span class="ic si" aria-hidden="true">🧮</span><div><b>Sri Lanka calculators</b><span>NIC, salary and APIT, CEB bill, loan instalments.</span></div></a><a class="tool" href="https://veyndesk.github.io/sinhala/"><span class="ic si" aria-hidden="true">අ</span><div><b>Sinhala tools</b><span>Singlish to Sinhala typing and keyboard.</span></div></a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> <a href="https://veyndesk.github.io/">Veyndesk</a></span>
+    <a href="../">All device tests</a>
+    <a href="https://veyndesk.github.io/">Veyndesk remote desktop</a>
+    <a href="https://veyndesk.github.io/lk-calculators/">Sri Lanka calculators</a>
+    <a href="https://veyndesk.github.io/sinhala/">Sinhala tools</a>
+    <a href="https://veyndesk.github.io/Locationtracker/tools/">Location tools</a>
+    <a href="https://github.com/veyndesk/device-test" rel="noopener">Source on GitHub</a>
+    <span>Tests run on your device. Nothing is recorded or uploaded.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/device.js"></script>
+
+<script>
+
+const { $, lines } = DT; const pad = $('pad');
+const cnt = [0, 0, 0, 0, 0], lastDown = {}, lastUpT = {}; let up = 0, dn = 0, fastest = null, bounce = 0, moves = 0, rate = 0, rateMax = 0, ptype = '';
+const NAMES = ['Left', 'Middle', 'Right', 'Back', 'Forward'];
+function render() {
+  cnt.forEach((n, i) => { $('c' + i).textContent = n; }); $('cu').textContent = up; $('cd').textContent = dn;
+  lines($('info'), [['Buttons seen', cnt.filter(Boolean).length + ' of 5'], ['Fastest double click', fastest ? Math.round(fastest) + ' ms' : '—'], ['Suspected bounce (under 40 ms)', String(bounce)],
+    ['Scroll wheel', up && dn ? 'works both ways' : up || dn ? 'one direction seen' : 'not tested'], ['Polling rate (peak)', rateMax ? '~' + rateMax + ' Hz' : 'move the mouse fast'], ['Pointer type', ptype || '—']]);
+}
+pad.addEventListener('contextmenu', (e) => e.preventDefault());
+pad.addEventListener('pointerdown', (e) => { e.preventDefault(); const b = e.button; if (b < 0 || b > 4) return; ptype = e.pointerType; const now = performance.now();
+  if (lastDown[b]) { const gap = now - lastDown[b]; if (gap < 500 && (!fastest || gap < fastest)) fastest = gap; }
+  if (lastUpT[b] && now - lastUpT[b] < 40) bounce++;
+  lastDown[b] = now; cnt[b]++; const m = document.querySelector('.mbtn[data-b="' + b + '"]'); m.classList.add('done', 'down');
+  $('verdict').innerHTML = bounce ? '<span class="warn">' + NAMES[b] + ' button: possible double-click fault</span>' : '<span class="good">✓ ' + NAMES[b] + ' button works</span>';
+  $('vsub').textContent = bounce ? 'A second click arrived within 40 ms of release, faster than a finger. The switch may be wearing out.' : 'Try the other buttons and the scroll wheel.'; render(); });
+addEventListener('pointerup', (e) => { lastUpT[e.button] = performance.now(); document.querySelectorAll('.mbtn.down').forEach((m) => m.classList.remove('down')); });
+pad.addEventListener('mousedown', (e) => e.preventDefault()); pad.addEventListener('auxclick', (e) => e.preventDefault());
+addEventListener('mouseup', (e) => { if (e.button === 3 || e.button === 4) e.preventDefault(); });
+pad.addEventListener('wheel', (e) => { e.preventDefault(); if (e.deltaY < 0) { up++; $('su').classList.add('done'); } else if (e.deltaY > 0) { dn++; $('sd').classList.add('done'); } render(); }, { passive: false });
+pad.addEventListener('pointermove', (e) => { moves += (e.getCoalescedEvents ? e.getCoalescedEvents().length || 1 : 1); });
+setInterval(() => { rate = moves; moves = 0; if (rate > rateMax) { rateMax = rate; render(); } }, 1000);
+$('reset').addEventListener('click', () => { cnt.fill(0); up = dn = bounce = rateMax = 0; fastest = null; for (const k in lastDown) delete lastDown[k]; document.querySelectorAll('.mbtn').forEach((m) => m.classList.remove('done')); $('verdict').textContent = 'Waiting for a click'; $('vsub').textContent = ''; render(); });
+render();
+
+</script>
+</body>
+</html>
