@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mic Test – Check Your Microphone Online &amp; Hear Yourself</title>
+<meta name="description" content="Free online mic test. See your microphone level live, record a few seconds and play it back to hear yourself. Shows device name and settings. Nothing is uploaded.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://veyndesk.github.io/device-test/mic-test/">
+<link rel="alternate" hreflang="en" href="https://veyndesk.github.io/device-test/mic-test/"><link rel="alternate" hreflang="x-default" href="https://veyndesk.github.io/device-test/mic-test/">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Veyndesk">
+<meta property="og:title" content="Mic Test – Check Your Microphone Online &amp; Hear Yourself"><meta property="og:description" content="Free online mic test. See your microphone level live, record a few seconds and play it back to hear yourself. Shows device name and settings. Nothing is uploaded.">
+<meta property="og:url" content="https://veyndesk.github.io/device-test/mic-test/"><meta property="og:image" content="https://veyndesk.github.io/device-test/og-image.png"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="manifest" href="../site.webmanifest"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../vendor/fonts/noto-sans-sinhala-sinhala-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/tools.css">
+<style>
+@font-face{font-family:"Noto Sans Sinhala";font-weight:400;font-display:swap;src:url(../vendor/fonts/noto-sans-sinhala-sinhala-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Sinhala";font-weight:700;font-display:swap;src:url(../vendor/fonts/noto-sans-sinhala-sinhala-700-normal.woff2) format("woff2")}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Sinhala","Iskoola Pota",sans-serif}
+.si{font-family:"Noto Sans Sinhala","Iskoola Pota","Nirmala UI",sans-serif}
+textarea{font:inherit;font-size:18px;line-height:1.7;width:100%;min-height:150px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);color:var(--text);resize:vertical}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.out{font-size:clamp(20px,4.6vw,26px);line-height:1.75;min-height:120px;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:14px;background:var(--surface);border:1px dashed var(--border)}
+.out:empty::before{content:attr(data-empty);color:var(--muted);font-size:16px}
+.answer{border-left:4px solid var(--accent);background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.answer p{margin:0}
+.map-table{width:100%;border-collapse:collapse;font-size:15px}
+.map-table th,.map-table td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left}
+.map-table th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.map-table td.si{font-size:22px}
+.map-table code{font-size:14px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.updated{font-size:13px;color:var(--muted);margin:6px 0 0}
+
+.lines{display:grid;margin:0;min-width:0}
+.lines>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:15px}
+.lines>div:last-child{border-bottom:0}.lines>div>span{min-width:0;color:var(--muted)}
+.lines b{font-family:var(--mono);text-align:right;overflow-wrap:anywhere;font-size:14.5px}
+.verdict{font-size:clamp(22px,5.5vw,30px);font-weight:750;letter-spacing:-.02em;margin:4px 0}
+.err{color:var(--bad);font-size:14.5px;margin:10px 0 0}
+.meter{height:22px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden;position:relative}
+.meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--good),var(--good) 70%,var(--warn) 85%,var(--bad));transition:width .06s linear}
+.meter>u{position:absolute;top:0;bottom:0;width:3px;background:var(--text);left:0;transition:left .3s}
+canvas.wave{width:100%;height:110px;display:block;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
+video.cam{width:100%;max-height:62vh;border-radius:12px;background:#000;display:block;aspect-ratio:16/9;object-fit:contain}
+video.cam.mirror{transform:scaleX(-1)}
+.trouble details{border-top:1px solid var(--border);padding:12px 0}.trouble details:first-of-type{border-top:0;padding-top:0}
+.trouble summary{cursor:pointer;font-weight:600}.trouble ol{margin:8px 0 0;padding-left:22px;color:var(--muted)}.trouble li{margin-bottom:5px}
+.prose p{margin:0 0 10px;color:var(--muted)}.prose p:last-child{margin:0}.prose h3{margin:14px 0 6px;font-size:16px}
+.kbwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.kb{display:grid;gap:5px;min-width:760px;user-select:none}
+.kbrow{display:flex;gap:5px}
+.key{flex:1 1 0;min-width:0;height:44px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);display:grid;place-items:center;font-size:12px;font-family:var(--mono);color:var(--muted);transition:background .05s}
+.key.done{background:color-mix(in srgb,var(--good) 22%,var(--surface));color:var(--text);border-color:var(--good)}
+.key.down{background:var(--accent);color:#fff;border-color:var(--accent)}
+.key.gap{visibility:hidden}
+.pad{height:240px;border-radius:14px;border:2px dashed var(--border);background:var(--surface-2);display:grid;place-items:center;text-align:center;color:var(--muted);touch-action:none;user-select:none;padding:12px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.mbtn{flex:1 1 90px;padding:14px 8px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);text-align:center;font-size:14px}
+.mbtn b{display:block;font-size:22px;font-family:var(--mono)}
+.mbtn.done{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--surface))}.mbtn.down{background:var(--accent);color:#fff}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatches button{width:46px;min-height:46px;padding:0;border-radius:12px}
+#full{position:fixed;inset:0;z-index:5000;display:none;cursor:pointer}#full.on{display:block}
+#full span{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;transition:opacity .6s}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:36px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://veyndesk.github.io/device-test/mic-test/#app", "name": "Mic test", "alternateName": ["Microphone test", "Online mic check", "Test my microphone"], "url": "https://veyndesk.github.io/device-test/mic-test/", "description": "Free online mic test. See your microphone level live, record a few seconds and play it back to hear yourself. Shows device name and settings. Nothing is uploaded.", "inLanguage": "en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "dateModified": "2026-12-11", "featureList": ["Live level meter and waveform", "Record and play back", "Microphone picker", "Device name, sample rate, channels, noise suppression"], "publisher": {"@type": "Organization", "name": "Veyndesk", "url": "https://veyndesk.github.io/", "sameAs": ["https://github.com/veyndesk"]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Device Test", "item": "https://veyndesk.github.io/device-test/"}, {"@type": "ListItem", "position": 2, "name": "Mic test", "item": "https://veyndesk.github.io/device-test/mic-test/"}]}, {"@type": "HowTo", "name": "How to test your microphone", "step": [{"@type": "HowToStep", "position": 1, "name": "Press “Start mic test”", "text": "Your browser asks for permission once. Choose Allow."}, {"@type": "HowToStep", "position": 2, "name": "Speak normally", "text": "The bar and the wave move when sound reaches the microphone."}, {"@type": "HowToStep", "position": 3, "name": "Record and listen", "text": "Press Record, talk for five seconds and play it back to hear exactly what others hear."}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I know if my mic is working?", "acceptedAnswer": {"@type": "Answer", "text": "Press Start and talk. A moving level bar and the message “Your mic is working” mean the microphone is picking up your voice."}}, {"@type": "Question", "name": "How can I hear myself?", "acceptedAnswer": {"@type": "Answer", "text": "Press “Record 5 seconds”, speak, and the clip plays back automatically. This is what the other person hears on a call."}}, {"@type": "Question", "name": "Why is my mic not working in the browser?", "acceptedAnswer": {"@type": "Answer", "text": "The usual causes are a blocked permission, the wrong microphone selected, a mute switch on the headset, or another app using the mic. The troubleshooting steps on this page cover each one."}}, {"@type": "Question", "name": "Why does the test say my mic is too quiet?", "acceptedAnswer": {"@type": "Answer", "text": "The input volume is low or you are far from the microphone. Raise the input level in your sound settings and stay 10 to 20 cm from the mic."}}, {"@type": "Question", "name": "Can I test AirPods or a Bluetooth headset?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Connect it first, press Start, then pick it in the Microphone list if it is not already selected."}}, {"@type": "Question", "name": "Does this mic test record my voice?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you press Record, and the clip stays in your browser. It is never uploaded, and it disappears when you close the page."}}]}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2f6bff"/><path d="M9 16.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Device Test<small>by Veyndesk</small></span></a>
+    <div class="spacer"></div>
+    <a class="btn small-btn" href="../#tools" aria-label="All device tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All</span></a>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs"><a href="../">Device Test</a> › Mic test</p>
+  <div class="hero"><h1>Mic test</h1><p>Press Start and speak. You will see the level move if your microphone works, and you can record a short clip to hear how you sound.</p></div>
+  
+<div class="grid2">
+  <div class="card">
+    <div class="row"><button class="primary big-btn" id="start">🎤 Start mic test</button><button id="stop" disabled>Stop</button></div>
+    <p class="err" id="err" role="alert"></p>
+    <div style="margin-top:14px"><div class="label" style="margin-bottom:6px">Level</div><div class="meter" aria-hidden="true"><i id="lvl"></i><u id="peak"></u></div></div>
+    <canvas class="wave" id="wave" width="600" height="110" style="margin-top:12px" aria-label="Microphone waveform"></canvas>
+    <label class="field" style="margin-top:12px">Microphone<select id="dev" disabled><option>Start the test to list microphones</option></select></label>
+  </div>
+  <div class="stack">
+    <div class="result" aria-live="polite"><div class="k">Result</div><div class="verdict" id="verdict">Not started</div><p class="sub" id="vsub">Press Start and say a few words.</p>
+      <div class="row"><button class="big-btn" id="rec" disabled>⏺ Record 5 seconds</button><button class="big-btn hidden" id="dl">⬇ Save</button></div>
+      <audio id="play" controls class="hidden" style="width:100%;margin-top:12px"></audio></div>
+    <div class="card"><div class="card-h"><h2>Your microphone</h2></div><div class="lines" id="info"><div><span>Status</span><b>Waiting</b></div></div></div>
+  </div>
+</div>
+  <section class="info" id="tools"><div class="answer"><p><b>Quick answer:</b> To test your microphone online, press Start, allow microphone access and speak. If the level bar moves, your mic works. Record five seconds and play it back to hear yourself. If the bar stays flat, the mic is muted, blocked by a permission, or a different microphone is selected.</p><p class="updated">Updated December 2026 · Free · No sign-up · Nothing is uploaded</p></div><div><h2>How to test your microphone</h2></div><div class="steps"><div class="card"><h3><b>1</b>Press “Start mic test”</h3><p>Your browser asks for permission once. Choose Allow.</p></div><div class="card"><h3><b>2</b>Speak normally</h3><p>The bar and the wave move when sound reaches the microphone.</p></div><div class="card"><h3><b>3</b>Record and listen</h3><p>Press Record, talk for five seconds and play it back to hear exactly what others hear.</p></div></div><div class="card trouble"><h2 style="font-size:18px;margin:0 0 14px">Mic not working? Fix it by device</h2><details><summary>Chrome, Edge or Firefox: allow the site</summary><ol><li>Click the icon at the left of the address bar (a padlock or sliders icon).</li><li>Find <b>Microphone</b> and set it to <b>Allow</b>.</li><li>Reload the page and press Start again.</li></ol></details><details><summary>Windows 11</summary><ol><li>Open <b>Settings → Privacy &amp; security → Microphone</b>.</li><li>Turn on <b>Microphone access</b> and <b>Let desktop apps access your microphone</b>.</li><li>Open <b>Settings → System → Sound</b>. Under Input, choose your microphone and raise <b>Input volume</b>.</li><li>Speak and watch the bar next to the microphone move.</li></ol></details><details><summary>Windows 10</summary><ol><li>Open <b>Settings → Privacy → Microphone</b> and turn on <b>Allow apps to access your microphone</b>.</li><li>Open <b>Settings → System → Sound</b>. Under Input, choose your device.</li><li>Click <b>Device properties</b> and raise the volume.</li></ol></details><details><summary>Mac (macOS)</summary><ol><li>Open <b>System Settings → Privacy &amp; Security → Microphone</b> and switch on your browser.</li><li>Quit and reopen the browser.</li><li>Open <b>System Settings → Sound → Input</b>, select the microphone and raise <b>Input volume</b>.</li></ol></details><details><summary>Android</summary><ol><li>In Chrome, tap the icon at the left of the address bar, then <b>Permissions → Microphone → Allow</b>.</li><li>If it is still blocked, open <b>Settings → Apps → Chrome → Permissions → Microphone</b> and choose <b>Allow only while using the app</b>.</li></ol></details><details><summary>iPhone and iPad</summary><ol><li>Open <b>Settings → Apps → Safari</b> (on older iOS: Settings → Safari).</li><li>Tap <b>Microphone</b> and choose <b>Ask</b> or <b>Allow</b>.</li><li>Reload this page and tap Start.</li></ol></details><details><summary>Linux</summary><ol><li>Open your sound settings and select the right device under <b>Input</b>.</li><li>Check that the input is not muted and the level is above half.</li><li>If you use PipeWire or PulseAudio, <code>pavucontrol</code> shows which app is using the microphone.</li></ol></details><details><summary>Headset or USB microphone</summary><ol><li>Check the mute switch on the cable or the microphone itself.</li><li>Push the plug in fully, or try another USB port.</li><li>Pick the headset in the Microphone list above; the computer may still be using the built-in mic.</li></ol></details></div><div class="card prose"><h2 style='font-size:18px;margin:0 0 10px'>Reading the result</h2><p><b>Your mic is working</b> means sound is reaching the browser at a healthy level. <b>No sound detected</b> with a completely flat line means the microphone is muted or the wrong device is selected. <b>Too loud</b> means the signal is clipping and will sound distorted to others.</p><p>The details panel shows what your browser applies to the microphone. <b>Echo cancellation</b> and <b>noise suppression</b> are normally on for calls. <b>Sample rate</b> is usually 44,100 or 48,000 Hz; both are fine for speech.</p></div><div class="note si" lang="si"><b>සිංහලෙන්</b>Start ඔබා මයික්‍රෆෝනයට අවසර දී කතා කරන්න. තීරුව සෙලවෙනවා නම් ඔබේ මයික් එක වැඩ කරයි. තත්පර 5ක් පටිගත කර නැවත අසා බැලිය හැක. කිසිවක් අප්ලෝඩ් වන්නේ නැත.</div><div class="card faq"><h2 style="font-size:18px;margin:0 0 14px">Frequently asked questions</h2><details><summary>How do I know if my mic is working?</summary><p>Press Start and talk. A moving level bar and the message “Your mic is working” mean the microphone is picking up your voice.</p></details><details><summary>How can I hear myself?</summary><p>Press “Record 5 seconds”, speak, and the clip plays back automatically. This is what the other person hears on a call.</p></details><details><summary>Why is my mic not working in the browser?</summary><p>The usual causes are a blocked permission, the wrong microphone selected, a mute switch on the headset, or another app using the mic. The troubleshooting steps on this page cover each one.</p></details><details><summary>Why does the test say my mic is too quiet?</summary><p>The input volume is low or you are far from the microphone. Raise the input level in your sound settings and stay 10 to 20 cm from the mic.</p></details><details><summary>Can I test AirPods or a Bluetooth headset?</summary><p>Yes. Connect it first, press Start, then pick it in the Microphone list if it is not already selected.</p></details><details><summary>Does this mic test record my voice?</summary><p>Only if you press Record, and the clip stays in your browser. It is never uploaded, and it disappears when you close the page.</p></details></div><div><h2>More free device tests</h2></div><div class="tools"><a class="tool" href="../mic-test/" aria-current="page"><span class="ic si" aria-hidden="true">🎤</span><div><b>Mic test</b><span>Check your microphone, see the level and hear a recording.</span></div></a><a class="tool" href="../webcam-test/"><span class="ic si" aria-hidden="true">📷</span><div><b>Webcam test</b><span>See your camera, its resolution and frame rate.</span></div></a><a class="tool" href="../speaker-test/"><span class="ic si" aria-hidden="true">🔊</span><div><b>Speaker test</b><span>Left and right speaker or headphone check with test tones.</span></div></a><a class="tool" href="../keyboard-test/"><span class="ic si" aria-hidden="true">⌨️</span><div><b>Keyboard test</b><span>Press every key to find dead, stuck or double-typing keys.</span></div></a><a class="tool" href="../mouse-test/"><span class="ic si" aria-hidden="true">🖱️</span><div><b>Mouse test</b><span>Test buttons, double-click, scroll wheel and polling rate.</span></div></a><a class="tool" href="../screen-test/"><span class="ic si" aria-hidden="true">🖥️</span><div><b>Screen &amp; dead pixel test</b><span>Full-screen colours to find dead or stuck pixels.</span></div></a><a class="tool" href="https://veyndesk.github.io/"><span class="ic si" aria-hidden="true">🖧</span><div><b>Veyndesk remote desktop</b><span>Free, open-source remote desktop for Windows, macOS and Linux.</span></div></a><a class="tool" href="https://veyndesk.github.io/lk-calculators/"><span class="ic si" aria-hidden="true">🧮</span><div><b>Sri Lanka calculators</b><span>NIC, salary and APIT, CEB bill, loan instalments.</span></div></a><a class="tool" href="https://veyndesk.github.io/sinhala/"><span class="ic si" aria-hidden="true">අ</span><div><b>Sinhala tools</b><span>Singlish to Sinhala typing and keyboard.</span></div></a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> <a href="https://veyndesk.github.io/">Veyndesk</a></span>
+    <a href="../">All device tests</a>
+    <a href="https://veyndesk.github.io/">Veyndesk remote desktop</a>
+    <a href="https://veyndesk.github.io/lk-calculators/">Sri Lanka calculators</a>
+    <a href="https://veyndesk.github.io/sinhala/">Sinhala tools</a>
+    <a href="https://veyndesk.github.io/Locationtracker/tools/">Location tools</a>
+    <a href="https://github.com/veyndesk/device-test" rel="noopener">Source on GitHub</a>
+    <span>Tests run on your device. Nothing is recorded or uploaded.</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/device.js"></script>
+
+<script>
+
+const { $, lines, mediaError, fillDevices, download, toast } = DT;
+let stream, ctx, an, raf, peak = 0, peakT = 0, maxSeen = 0, heard = false, clipped = false, t0 = 0, blob = null;
+const cv = $('wave'), g = cv.getContext('2d');
+function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+async function start(id) {
+  stop(); $('err').textContent = '';
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: id ? { deviceId: { exact: id } } : true });
+  } catch (e) { $('err').textContent = mediaError(e, 'microphone'); $('verdict').textContent = 'Could not start'; $('vsub').textContent = 'See the message on the left, then try again.'; return; }
+  const tr = stream.getAudioTracks()[0], s = tr.getSettings ? tr.getSettings() : {};
+  await fillDevices($('dev'), 'audioinput', s.deviceId);
+  ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') await ctx.resume();
+  an = ctx.createAnalyser(); an.fftSize = 2048; ctx.createMediaStreamSource(stream).connect(an);
+  const onoff = (v) => v === undefined ? 'not reported' : v ? 'on' : 'off';
+  lines($('info'), [['Device', tr.label || 'Microphone'], ['Sample rate', (s.sampleRate || ctx.sampleRate) + ' Hz'], ['Channels', s.channelCount ? (s.channelCount === 1 ? '1 (mono)' : s.channelCount + ' (stereo)') : 'not reported'],
+    ['Echo cancellation', onoff(s.echoCancellation)], ['Noise suppression', onoff(s.noiseSuppression)], ['Auto gain', onoff(s.autoGainControl)], ['Muted by system', tr.muted ? 'yes' : 'no']]);
+  $('start').disabled = true; $('stop').disabled = false; $('rec').disabled = !window.MediaRecorder;
+  maxSeen = 0; heard = false; clipped = false; t0 = performance.now(); $('verdict').textContent = 'Listening…'; $('vsub').textContent = 'Say a few words at your normal voice.';
+  const buf = new Float32Array(an.fftSize);
+  (function draw() {
+    raf = requestAnimationFrame(draw); an.getFloatTimeDomainData(buf);
+    let sum = 0, mx = 0; for (let i = 0; i < buf.length; i++) { const a = Math.abs(buf[i]); sum += buf[i] * buf[i]; if (a > mx) mx = a; }
+    const rms = Math.sqrt(sum / buf.length), db = 20 * Math.log10(rms || 1e-7), pct = Math.max(0, Math.min(100, (db + 60) / 60 * 100));
+    $('lvl').style.width = pct + '%'; const now = performance.now();
+    if (pct > peak || now - peakT > 1500) { peak = pct; peakT = now; $('peak').style.left = 'calc(' + pct + '% - 2px)'; }
+    if (rms > maxSeen) maxSeen = rms; if (rms > 0.02) heard = true; if (mx > 0.98) clipped = true;
+    g.clearRect(0, 0, cv.width, cv.height); g.strokeStyle = css('--accent') || '#2f6bff'; g.lineWidth = 2; g.beginPath();
+    for (let x = 0; x < cv.width; x++) { const v = buf[Math.floor(x / cv.width * buf.length)]; const y = cv.height / 2 - v * cv.height / 2 * 0.95; x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+    const el = (now - t0) / 1000;
+    if (clipped) { $('verdict').innerHTML = '<span class="warn">Working, but too loud</span>'; $('vsub').textContent = 'The sound is clipping. Lower the input volume or move back from the mic.'; }
+    else if (heard) { $('verdict').innerHTML = '<span class="good">✓ Your mic is working</span>'; $('vsub').textContent = maxSeen < 0.06 ? 'It is a little quiet. Move closer or raise the input volume.' : 'The level looks good. Record a clip to hear how you sound.'; }
+    else if (el > 4) { $('verdict').innerHTML = '<span class="bad">No sound detected</span>'; $('vsub').textContent = maxSeen < 0.0005 ? 'The mic is sending silence. It may be muted or the wrong microphone is selected.' : 'Only very faint sound. Speak up, or choose another microphone below.'; }
+  })();
+}
+function stop() { cancelAnimationFrame(raf); if (stream) stream.getTracks().forEach((t) => t.stop()); if (ctx) ctx.close().catch(() => {}); stream = ctx = null; $('start').disabled = false; $('stop').disabled = true; $('rec').disabled = true; $('lvl').style.width = '0'; }
+$('start').addEventListener('click', () => start());
+$('stop').addEventListener('click', () => { stop(); if (!heard) { $('verdict').textContent = 'Stopped'; } });
+$('dev').addEventListener('change', () => start($('dev').value));
+$('rec').addEventListener('click', () => {
+  if (!stream) return; const chunks = []; const mr = new MediaRecorder(stream); let left = 5;
+  mr.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  mr.onstop = () => { blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' }); const a = $('play'); a.src = URL.createObjectURL(blob); a.classList.remove('hidden'); $('dl').classList.remove('hidden'); $('rec').textContent = '⏺ Record again'; $('rec').disabled = !stream; a.play().catch(() => {}); };
+  mr.start(); $('rec').disabled = true; $('rec').textContent = 'Recording… ' + left;
+  const iv = setInterval(() => { left--; if (left <= 0) { clearInterval(iv); mr.state !== 'inactive' && mr.stop(); } else $('rec').textContent = 'Recording… ' + left; }, 1000);
+});
+$('dl').addEventListener('click', () => blob && download(blob, 'mic-test.' + (blob.type.includes('mp4') ? 'm4a' : blob.type.includes('ogg') ? 'ogg' : 'webm')));
+if (navigator.mediaDevices) navigator.mediaDevices.addEventListener && navigator.mediaDevices.addEventListener('devicechange', () => stream && fillDevices($('dev'), 'audioinput', $('dev').value));
+
+</script>
+</body>
+</html>
